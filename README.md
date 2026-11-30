@@ -54,9 +54,9 @@ It predicts **fare_kes**, the fare in shillings. Because the answer is a number,
 
 - [x] Designing and generating the dataset
 - [x] Exploratory data analysis
-- [ ] Preprocessing the features
-- [ ] Training the model
-- [ ] Evaluating the model
+- [x] Preprocessing the features
+- [x] Training the model
+- [x] Evaluating the model
 - [ ] Saving, loading and predicting on new trips
 - [ ] Serving predictions through an API
 
