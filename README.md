@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=800&color=A277FF&center=true&vCenter=true&width=700&lines=Matatu+Fare+Prediction;Teaching+a+machine+to+price+a+Nairobi+trip;Built+from+scratch%2C+data+and+all" alt="Typing title" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=800&color=FF4FA3&center=true&vCenter=true&width=700&lines=Matatu+Fare+Prediction;Teaching+a+machine+to+price+a+Nairobi+trip;Built+from+scratch%2C+data+and+all" alt="Typing title" />
 </p>
 
 <p align="center">
