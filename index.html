@@ -5,66 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Matatu Fare Estimator</title>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Quicksand', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    font-family: 'Quicksand', sans-serif; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
     background: linear-gradient(135deg, #ffd9e3 0%, #fff6e9 50%, #d8f5ea 100%);
-    color: #5b4a52;
+    color: #5b4a52; overflow: hidden;
   }
+
+  /* big roaming matatu behind everything */
+  #roam-bus {
+    position: fixed; width: 320px; height: 320px; z-index: 0;
+    pointer-events: none; opacity: 0.5; --poster-color: transparent;
+    animation: roam 26s ease-in-out infinite;
+  }
+  @keyframes roam {
+    0%   { top: 8%;  left: -18%; }
+    25%  { top: 55%; left: 25%;  }
+    50%  { top: 12%; left: 68%;  }
+    75%  { top: 60%; left: 35%;  }
+    100% { top: 8%;  left: -18%; }
+  }
+
   .card {
-    background: #fffdfd;
-    width: 100%;
-    max-width: 420px;
-    border-radius: 28px;
-    padding: 32px 28px;
-    box-shadow: 0 18px 40px rgba(255, 150, 180, 0.28);
+    position: relative; z-index: 5;
+    background: #fffdfd; width: 100%; max-width: 420px;
+    border-radius: 28px; padding: 28px; box-shadow: 0 18px 40px rgba(255,150,180,0.28);
   }
-  h1 { font-size: 1.6rem; text-align: center; color: #ff5d8f; margin-bottom: 4px; }
-  .subtitle { text-align: center; font-size: 0.9rem; color: #a98a95; margin-bottom: 24px; }
+  h1 { font-size: 1.6rem; text-align: center; color: #ff5d8f; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .icon-bus { width: 38px; height: 38px; --poster-color: transparent; }
+  .subtitle { text-align: center; font-size: 0.9rem; color: #a98a95; margin: 4px 0 18px; }
   label { display: block; font-weight: 600; font-size: 0.85rem; margin: 14px 0 6px; }
   select, input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 2px solid #ffd0dd;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: #5b4a52;
-    background: #fff;
-    outline: none;
+    width: 100%; padding: 12px 14px; border: 2px solid #ffd0dd; border-radius: 14px;
+    font-family: inherit; font-size: 0.95rem; color: #5b4a52; background: #fff; outline: none;
   }
   select:focus, input:focus { border-color: #ff8fab; }
+  input[readonly] { background: #fff0f5; color: #a98a95; cursor: not-allowed; }
   button {
-    width: 100%;
-    margin-top: 22px;
-    padding: 14px;
-    border: none;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #ff8fab, #ff5d8f);
-    color: #fff;
-    font-family: inherit;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 8px 18px rgba(255, 93, 143, 0.35);
+    width: 100%; margin-top: 22px; padding: 14px; border: none; border-radius: 16px;
+    background: linear-gradient(135deg, #ff8fab, #ff5d8f); color: #fff;
+    font-family: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    transition: transform 0.15s; box-shadow: 0 8px 18px rgba(255,93,143,0.35);
   }
-  button:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(255, 93, 143, 0.45); }
+  button:hover { transform: translateY(-2px); }
   button:disabled { opacity: 0.6; cursor: wait; transform: none; }
-  #result {
-    margin-top: 22px;
-    padding: 18px;
-    border-radius: 18px;
-    background: #d8f5ea;
-    text-align: center;
-    display: none;
-  }
+  #result { margin-top: 22px; padding: 18px; border-radius: 18px; background: #d8f5ea; text-align: center; display: none; }
   #result .label { font-size: 0.85rem; color: #5a8f7b; }
   #result .fare { font-size: 2rem; font-weight: 700; color: #2f9e75; margin-top: 4px; }
   #result.error { background: #ffe0e6; }
@@ -72,17 +60,25 @@
 </style>
 </head>
 <body>
+  <!-- big roaming 3D matatu -->
+  <model-viewer id="roam-bus" src="assets/matatu.glb" auto-rotate rotation-per-second="40deg"
+    interaction-prompt="none" disable-zoom camera-controls="false"></model-viewer>
+
   <div class="card">
-    <h1>🚐 Matatu Fare Estimator</h1>
+    <h1>
+      <model-viewer class="icon-bus" src="assets/matatu.glb" auto-rotate rotation-per-second="90deg"
+        interaction-prompt="none" disable-zoom camera-controls="false"></model-viewer>
+      Matatu Fare Estimator
+    </h1>
     <p class="subtitle">Pick your trip and get an estimated fare</p>
 
     <label for="route">Route</label>
     <select id="route"></select>
 
-    <label for="distance">Distance (km)</label>
-    <input type="number" id="distance" />
+    <label for="distance">Distance (km, set by route)</label>
+    <input type="number" id="distance" readonly />
 
-    <label for="hour">Hour of day (0 to 23)</label>
+    <label for="hour">Hour of day (0 = midnight, 23 = 11pm)</label>
     <input type="number" id="hour" min="0" max="23" value="8" />
 
     <label for="day">Day</label>
@@ -101,7 +97,6 @@
 
 <script>
   const API_URL = "https://nairobi-matatu-fare-prediction.onrender.com/predict";
-
   const routes = {
     "Mlolongo-CBD": 22, "Rongai-CBD": 25, "Juja-Thika": 13, "Thika-CBD": 45,
     "Kitengela-CBD": 30, "Ngong-CBD": 25, "Kikuyu-CBD": 20, "Kasarani-CBD": 15,
@@ -113,59 +108,36 @@
 
   const routeSel = document.getElementById("route");
   const distanceInput = document.getElementById("distance");
+  const hourInput = document.getElementById("hour");
   const daySel = document.getElementById("day");
   const trafficSel = document.getElementById("traffic");
   const btn = document.getElementById("predictBtn");
   const result = document.getElementById("result");
   const fareText = document.getElementById("fareText");
 
-  // Filling the dropdowns
   Object.keys(routes).forEach(r => routeSel.add(new Option(r, r)));
   days.forEach(d => daySel.add(new Option(d, d)));
   traffic.forEach(t => trafficSel.add(new Option(t, t)));
 
-  // Auto filling distance from the chosen route
   function setDistance() { distanceInput.value = routes[routeSel.value]; }
   routeSel.addEventListener("change", setDistance);
   setDistance();
 
-  // Sending the trip to the API
+  function showError(msg) { result.style.display = "block"; result.classList.add("error"); fareText.textContent = msg; }
+
   btn.addEventListener("click", async () => {
-    result.style.display = "none";
-    btn.disabled = true;
-    btn.textContent = "Waking the model, please wait...";
-
-    const trip = {
-      route: routeSel.value,
-      distance_km: Number(distanceInput.value),
-      hour_of_day: Number(document.getElementById("hour").value),
-      day: daySel.value,
-      traffic: trafficSel.value
-    };
-
+    result.style.display = "none"; result.classList.remove("error");
+    const hour = Number(hourInput.value);
+    if (hour < 0 || hour > 23) { showError("Hour must be between 0 and 23"); return; }
+    btn.disabled = true; btn.textContent = "Waking the model, please wait...";
+    const trip = { route: routeSel.value, distance_km: Number(distanceInput.value), hour_of_day: hour, day: daySel.value, traffic: trafficSel.value };
     try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(trip)
-      });
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(trip) });
       const data = await res.json();
-      result.style.display = "block";
-      if (res.ok) {
-        result.classList.remove("error");
-        fareText.textContent = "KES " + data.predicted_fare_kes;
-      } else {
-        result.classList.add("error");
-        fareText.textContent = data.detail || "Something went wrong";
-      }
-    } catch (e) {
-      result.style.display = "block";
-      result.classList.add("error");
-      fareText.textContent = "Could not reach the API. Try again in a moment.";
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Estimate my fare";
-    }
+      if (res.ok) { result.style.display = "block"; fareText.textContent = "KES " + data.predicted_fare_kes; }
+      else { showError(data.detail || "Something went wrong"); }
+    } catch (e) { showError("Could not reach the API. Try again in a moment."); }
+    finally { btn.disabled = false; btn.textContent = "Estimate my fare"; }
   });
 </script>
 </body>
