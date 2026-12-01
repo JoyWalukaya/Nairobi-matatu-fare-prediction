@@ -10,15 +10,16 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Quicksand', sans-serif; min-height: 100vh;
-    display: flex; align-items: center; justify-content: center; padding: 20px;
+    display: flex; align-items: flex-start; justify-content: center; padding: 24px;
     background: linear-gradient(135deg, #ffd9e3 0%, #fff6e9 50%, #d8f5ea 100%);
-    color: #5b4a52; overflow: hidden;
+    color: #5b4a52; overflow-x: hidden;
   }
 
-  /* big roaming matatu behind everything */
+  /* big roaming matatu, clipped to the screen so it never adds scrollbars */
+  .bus-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   #roam-bus {
-    position: fixed; width: 320px; height: 320px; z-index: 0;
-    pointer-events: none; opacity: 0.5; --poster-color: transparent;
+    position: absolute; width: 320px; height: 320px;
+    opacity: 0.5; --poster-color: transparent;
     animation: roam 26s ease-in-out infinite;
   }
   @keyframes roam {
@@ -61,13 +62,15 @@
 </head>
 <body>
   <!-- big roaming 3D matatu -->
-  <model-viewer id="roam-bus" src="assets/matatu.glb" auto-rotate rotation-per-second="40deg"
-    interaction-prompt="none" disable-zoom camera-controls="false"></model-viewer>
+  <div class="bus-layer">
+    <model-viewer id="roam-bus" src="assets/matatu.glb" auto-rotate rotation-per-second="40deg"
+      interaction-prompt="none" disable-zoom></model-viewer>
+  </div>
 
   <div class="card">
     <h1>
       <model-viewer class="icon-bus" src="assets/matatu.glb" auto-rotate rotation-per-second="90deg"
-        interaction-prompt="none" disable-zoom camera-controls="false"></model-viewer>
+        interaction-prompt="none" disable-zoom></model-viewer>
       Matatu Fare Estimator
     </h1>
     <p class="subtitle">Pick your trip and get an estimated fare</p>
