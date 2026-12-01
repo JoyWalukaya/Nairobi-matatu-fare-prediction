@@ -2,10 +2,6 @@
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=3000&pause=800&color=FFB6C1&center=true&vCenter=true&width=800&lines=Matatu+Fare+Prediction;Nairobi+fares%2C+predicted+by+ML;Live+and+deployed" alt="Typing title" />
 </p>
 
-<!-- After you record a short screen clip of the live app, save it as assets/demo.gif, then DELETE this comment and the two lines around it to show it:
-<p align="center"><img src="assets/demo.gif" width="440" alt="App demo" /></p>
--->
-
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" />
