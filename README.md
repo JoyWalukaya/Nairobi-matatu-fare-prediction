@@ -1,83 +1,99 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=800&color=FFB6C1&center=true&vCenter=true&width=700&lines=Nairobi+Matatu+Fare+Prediction;Teaching+a+machine+to+price+a+Nairobi+trip;Built+from+scratch%2C+data+and+all" alt="Typing title" />
-</p>
-
-<p align="center">
-  <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" height="180" alt="data animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=27&duration=3000&pause=800&color=FF4FA3&center=true&vCenter=true&width=720&lines=Matatu+Fare+Prediction;Predicting+Nairobi+fares+with+machine+learning;Live%2C+deployed+and+usable" alt="Typing title" />
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" />
-  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=plotly&logoColor=white" />
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" />
   <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white" />
+</p>
+
+<p align="center">
+  <a href="https://joywalukaya.github.io/Nairobi-matatu-fare-prediction/"><b>🚐 Live app</b></a>
+  &nbsp; • &nbsp;
+  <a href="https://nairobi-matatu-fare-prediction.onrender.com/docs"><b>API docs</b></a>
 </p>
 
 <br />
 
-<p align="center"><b>🚐 &nbsp; The question</b></p>
+<p align="center"><b>The question</b></p>
 
 <p align="center">
 Anyone who has boarded a matatu in Nairobi knows the fare is never fixed.<br />
 It moves with the hour, the traffic, the route and the day.<br />
-So can a machine learn to predict it? That is what this project sets out to answer.
+So can a machine learn to predict it? This project answers that, end to end.
 </p>
 
 <hr />
 
-<p align="left"><b>🧩 &nbsp; The data I had to build first</b></p>
+<p align="left"><b>🧩 &nbsp; The data I built first</b></p>
 
-There is no public dataset of matatu fares, so before any machine learning I built one myself. Rather than inventing numbers, I designed a synthetic dataset calibrated to real Nairobi fares I gathered route by route. The generator encodes how fares actually behave:
+There is no public dataset of matatu fares, so I built one. Rather than inventing numbers, I designed a synthetic dataset calibrated to real Nairobi fares I gathered route by route. The generator encodes how fares actually behave:
 
-- every route carries its own realistic base fare and distance
+- each of 16 routes carries its own realistic base fare and distance
 - rush hour adds a premium
 - heavy traffic costs more
-- a layer of random noise mimics the messiness of the real world
-
-The data is not real, but it is honest, consistent and realistic enough for a model to learn a true pattern from.
+- random noise mimics the messiness of the real world
 
 <p align="left"><b>📊 &nbsp; What the model learns from</b></p>
 
 - **route** one of 16 Nairobi routes, CBD bound and cross town
 - **distance_km** the length of the route
-- **hour_of_day** when the trip happens, on a 24 hour clock
+- **hour_of_day** on a 24 hour clock
 - **day** the day of the week
 - **traffic** light or heavy
 
-It predicts **fare_kes**, the fare in shillings. Because the answer is a number, this is a regression problem.
+It predicts **fare_kes**, the fare in shillings. The answer is a number, so this is a regression problem.
+
+<p align="left"><b>⚙️ &nbsp; How it works</b></p>
+
+Synthetic data to a trained model to a live API to a web app:
+
+1. The dataset is generated and explored in the notebook.
+2. A Random Forest is trained and compared against a linear baseline.
+3. The model is saved and served by a FastAPI backend on Render.
+4. A web page lets anyone pick a trip and get a fare.
+
+<p align="left"><b>🎯 &nbsp; Results</b></p>
+
+The Random Forest reaches an average error of about **7 KES** and an **R-squared of about 0.94** on trips it never saw during training.
 
 <hr />
 
-<p align="left"><b>🚦 &nbsp; Where the project stands</b></p>
+<p align="left"><b>✅ &nbsp; Where the project stands</b></p>
 
 - [x] Designing and generating the dataset
 - [x] Exploratory data analysis
 - [x] Preprocessing the features
-- [x] Training the model
+- [x] Training and comparing models
 - [x] Evaluating the model
-- [ ] Saving, loading and predicting on new trips
-- [ ] Serving predictions through an API
+- [x] Saving, loading and predicting on new trips
+- [x] Serving predictions through a deployed API
+- [x] A web app anyone can use
 
 <p align="left"><b>🗂️ &nbsp; Project layout</b></p>
 
 ```
-matatu-fare-prediction/
-├── data/           raw and processed datasets
-├── notebooks/      Colab exploration and model building
-├── src/            reusable Python modules
-├── models/         saved trained models
-├── api/            FastAPI backend
+Nairobi-matatu-fare-prediction/
+├── api/            FastAPI backend (main.py)
+├── assets/         3D matatu model
+├── models/         saved model and column order
+├── notebooks/      Colab notebook: data, training, evaluation
+├── index.html      the web app
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
 
 <p align="left"><b>▶️ &nbsp; Running it</b></p>
 
-The current work lives in the notebook under `notebooks/`. Open it in Google Colab or Jupyter and run the cells top to bottom. The dataset is generated inside the notebook, so there is nothing to download.
+- Open the **Live app** link above to use it in the browser.
+- The notebook under `notebooks/` holds the full data and model work.
+- The API runs on Render, with an interactive page at the **API docs** link.
 
 <hr />
 
-<p align="center"><i>Part of a self-directed machine learning portfolio, learning by building something real.</i></p>
+<p align="left"><b>🙏 &nbsp; Credits</b></p>
+
+3D model: "Isuzu Erga Mio bus" (https://skfb.ly/6WQWp) by own.guest, licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/).
